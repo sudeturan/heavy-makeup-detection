@@ -1,0 +1,4 @@
+class,train,val,test
+HeavyMakeup,1030,221,221
+NotHeavyMakeup,1978,424,424
+Toplam,3008,645,645

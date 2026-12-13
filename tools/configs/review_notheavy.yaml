@@ -1,0 +1,18 @@
+# İkinci kontrol: NoMakeup klasöründeki görselleri yeniden gözden geçirme.
+# Staj sırasında bu kontrolde 2.826 görselin 940'ı Makeup sınıfına taşındı.
+
+title: NoMakeup İkinci Kontrol
+source: ../../data/v1/labeled/NoMakeup
+output: ../../data/v2/reviewed
+mode: copy
+skip_key: s
+
+classes:
+  - name: Makeup
+    key: h
+    color: [235, 120, 90]
+    description: Aslında ağır makyajlı, sınıf değişiyor
+  - name: NoMakeup
+    key: l
+    color: [90, 170, 235]
+    description: Etiket doğru, yerinde kalıyor

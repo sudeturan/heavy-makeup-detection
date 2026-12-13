@@ -1,0 +1,20 @@
+# Ağır makyaj veri setini ilk kez etiketleme oturumu.
+# Göreli yollar bu dosyanın bulunduğu klasöre göredir.
+# Başka bir kaynak için: python -m datasort --config configs/heavy_makeup.yaml --source ../../data/raw/LADN/no_makeup
+
+title: Heavy Makeup Etiketleme
+source: ../../data/raw/MT/with_makeup
+output: ../../data/v2/labeled
+mode: copy            # copy: ham veri korunur | move: dosya taşınır
+recursive: false
+skip_key: s           # emin olmadığın görsel; hiçbir klasöre gitmez, logda kalır
+
+classes:
+  - name: Makeup
+    key: h
+    color: [235, 120, 90]
+    description: Ağır makyaj; fondöten, kapatıcı, kontür cildi örtüyor
+  - name: NoMakeup
+    key: l
+    color: [90, 170, 235]
+    description: Makyajsız ya da hafif / doğal makyaj

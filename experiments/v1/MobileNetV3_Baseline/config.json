@@ -1,0 +1,18 @@
+{
+    "experiment": "MobileNetV3_Baseline",
+    "model": "MobileNetV3-Large",
+    "image_size": 224,
+    "batch_size": 32,
+    "epochs": 30,
+    "learning_rate": 0.0003,
+    "optimizer": "AdamW",
+    "scheduler": "ReduceLROnPlateau",
+    "patience": 7,
+    "pretrained": true,
+    "device": "cpu",
+    "dataset": {
+        "train": 3008,
+        "validation": 645,
+        "test": 645
+    }
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Örnek: Akne Lezyon Ayırma",
+  "source": "../../data/new_images",
+  "output": "../../data/sorted_lesions",
+  "mode": "move",
+  "recursive": true,
+  "skip_key": "s",
+  "classes": [
+    {"name": "Pustule", "key": "1", "description": "İltihaplı, beyaz uçlu lezyon"},
+    {"name": "Papule", "key": "2", "description": "Kızarık, uçsuz kabarıklık"},
+    {"name": "Scar", "key": "3", "description": "Akne izi"},
+    {"name": "Bozuk", "key": "x", "description": "Bulanık ya da yüz yok"}
+  ]
+}

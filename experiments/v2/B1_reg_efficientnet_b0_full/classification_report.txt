@@ -1,0 +1,8 @@
+                precision    recall  f1-score   support
+
+   HeavyMakeup     0.7626    0.7557    0.7591       221
+NotHeavyMakeup     0.8732    0.8774    0.8753       424
+
+      accuracy                         0.8357       645
+     macro avg     0.8179    0.8165    0.8172       645
+  weighted avg     0.8353    0.8357    0.8355       645

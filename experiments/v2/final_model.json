@@ -1,0 +1,11 @@
+{
+  "experiment": "B1_reg_resnet18_multi",
+  "backbone": "resnet18",
+  "input": "full+eyes+lips+skin",
+  "test_accuracy": 0.8248062015503876,
+  "test_f1_macro": 0.8103637134731918,
+  "test_roc_auc": 0.920312900196363,
+  "test_makeup_recall": 0.8009049773755657,
+  "infer_ms": 17.747589968895728,
+  "best_epoch": 5.0
+}

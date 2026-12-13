@@ -1,0 +1,13 @@
+Metric,Value
+Accuracy,0.8108527131782945
+Precision (Macro),0.7897619047619048
+Recall (Macro),0.7922233842738837
+F1 Score (Macro),0.7909538180349818
+ROC AUC,0.8951378809869376
+Best Epoch,12.0
+Training Time (sec),222.84307050704956
+Training Time (min),3.7140511751174925
+Inference Time (ms/image),2.04254897065865
+Model Size (MB),42.71491527557373
+Total Parameters,11177538.0
+Trainable Parameters,8394754.0

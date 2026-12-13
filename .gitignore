@@ -1,0 +1,39 @@
+# Veri: görseller ve ham setler lisans nedeniyle yüklenmez.
+# Git'te kalan: data/README.md ve data/v1/labeled/labels/*.csv (etiket kayıtları)
+data/raw/
+data/**/split/
+data/**/cleaned/
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.png
+data/**/*.webp
+data/**/*.bmp
+data/**/*.zip
+
+# Model ağırlıkları (büyük dosyalar)
+*.pth
+*.pt
+*.onnx
+*.task
+
+# Telif hakkı olan makaleler
+docs/papers/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Yerel kayıtlar
+reorganize_log.csv
+sort_log.csv
+
+# Veri setinden yüz içeren örnek görsel (lisans): yerine docs/images/regions_pix.png
+experiments/v2/region_examples.png

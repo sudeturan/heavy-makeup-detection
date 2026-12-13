@@ -1,0 +1,14 @@
+# Araçlar (tools/) — datasort yalnızca PyYAML ve Pillow ister
+opencv-python>=4.8   # duplicate_cleaner.py
+Pillow>=10.0
+numpy>=1.24
+PyYAML>=6.0
+scikit-learn>=1.3
+
+# Eğitim defterleri (Colab'da hazır gelir)
+torch>=2.1
+torchvision>=0.16
+pandas>=2.0
+matplotlib>=3.7
+tqdm>=4.66
+mediapipe>=0.10.14

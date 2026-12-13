@@ -1,0 +1,19 @@
+
+Experiment Name : MobileNetV3_Baseline
+Model           : MobileNetV3-Large
+
+Transfer Learning : Yes
+Pretrained        : ImageNet
+
+Optimizer : AdamW
+Scheduler : ReduceLROnPlateau
+
+Learning Rate : 0.0003
+Batch Size    : 32
+Epochs        : 30
+Image Size    : 224
+
+Best Epoch : 21
+
+Baseline Experiment
+No Hyperparameter Tuning

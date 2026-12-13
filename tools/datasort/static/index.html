@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>datasort</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #ffffff; --ink: #161a22; --muted: #687083; --line: #e3e6ec;
+    --soft: #f0f2f5; --accent: #2f6fed; --radius: 14px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .06);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font: 14px/1.45 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink); background: var(--bg);
+    display: grid; grid-template-rows: auto 1fr; overflow: hidden;
+  }
+  kbd {
+    display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px;
+    font: 600 13px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 7px;
+    color: var(--ink);
+  }
+
+  /* ---------- üst çubuk ---------- */
+  header {
+    display: flex; align-items: center; gap: 24px; padding: 14px 24px;
+    background: var(--panel); border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 10px; flex: none;
+    background: linear-gradient(135deg, #2f6fed, #7a5cf0); display: grid; place-items: center;
+  }
+  .logo svg { width: 18px; height: 18px; }
+  .brand h1 { font-size: 16px; margin: 0; font-weight: 650; white-space: nowrap; }
+  .brand .path { color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
+  .chip {
+    font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px;
+    background: var(--soft); color: var(--muted); white-space: nowrap;
+  }
+  .progress { margin-left: auto; display: flex; align-items: center; gap: 14px; min-width: 320px; }
+  .progress .nums { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .progress .nums b { font-size: 15px; }
+  .bar { flex: 1; height: 8px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--accent); transition: width .25s ease; }
+  .pct { font-weight: 650; color: var(--accent); width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* ---------- ana alan ---------- */
+  main { display: grid; grid-template-columns: 1fr 380px; gap: 20px; padding: 20px 24px; min-height: 0; }
+  .stage {
+    position: relative; background: #1b1f27; border-radius: var(--radius); box-shadow: var(--shadow);
+    display: grid; grid-template-rows: auto 1fr auto; min-height: 0; overflow: hidden;
+    outline: 3px solid transparent; outline-offset: -3px; transition: outline-color .15s;
+  }
+  .stage-top, .stage-bottom {
+    display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #c9cfdb; font-size: 13px;
+  }
+  .stage-top .file { color: #fff; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stage-top .meta { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .stage-bottom { justify-content: center; color: #8d95a6; font-size: 12.5px; gap: 18px; }
+  .stage-bottom kbd { background: #2a303b; border-color: #3a4150; color: #dfe3ea; }
+  .viewport { position: relative; min-height: 0; display: grid; place-items: center; }
+  .viewport img { position: absolute; inset: 4px 16px; width: calc(100% - 32px); height: calc(100% - 8px);
+                  object-fit: contain; user-select: none; }
+  .done { text-align: center; color: #fff; }
+  .done h2 { font-size: 22px; margin: 0 0 6px; }
+  .done p { color: #aab2c2; margin: 0; }
+
+  /* ---------- yan panel ---------- */
+  aside { display: flex; flex-direction: column; gap: 16px; min-height: 0; overflow: auto; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+  .card h3 { margin: 0 0 12px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
+  .classes { display: grid; gap: 10px; }
+  .cls {
+    all: unset; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; position: relative; overflow: hidden;
+    transition: border-color .15s, background .15s, transform .08s;
+  }
+  .cls::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--c); }
+  .cls:hover { border-color: var(--c); background: color-mix(in srgb, var(--c) 6%, white); }
+  .cls:active, .cls.hit { transform: scale(.985); background: color-mix(in srgb, var(--c) 12%, white); border-color: var(--c); }
+  .cls kbd { background: color-mix(in srgb, var(--c) 14%, white); border-color: color-mix(in srgb, var(--c) 40%, white); }
+  .cls .name { font-weight: 650; font-size: 15px; }
+  .cls .desc { color: var(--muted); font-size: 12.5px; }
+  .cls .count { text-align: right; font-variant-numeric: tabular-nums; }
+  .cls .count b { display: block; font-size: 17px; }
+  .cls .count span { color: var(--muted); font-size: 12px; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .btn {
+    all: unset; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px; border-radius: 10px; border: 1px solid var(--line); font-weight: 600; color: var(--ink);
+    background: var(--panel); transition: background .15s;
+  }
+  .btn:hover { background: var(--soft); }
+  .recent { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .thumb { position: relative; aspect-ratio: 1; border-radius: 9px; overflow: hidden; background: var(--soft); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb span {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 6px; font-size: 11px; font-weight: 650;
+    color: #fff; background: var(--c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .empty { color: var(--muted); font-size: 13px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; font-size: 13px; }
+  .stats div { display: flex; justify-content: space-between; color: var(--muted); }
+  .stats b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .toast {
+    position: fixed; top: 76px; left: 50%; transform: translate(-50%, -8px); opacity: 0;
+    background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 99px; font-weight: 600; font-size: 13px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.18); transition: opacity .18s, transform .18s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--c, #fff); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+    <div style="min-width:0">
+      <h1 id="title">datasort</h1>
+      <div class="path" id="path"></div>
+    </div>
+  </div>
+  <span class="chip" id="mode"></span>
+  <div class="progress">
+    <div class="nums"><b id="done">0</b> / <span id="total">0</span> görsel</div>
+    <div class="bar"><span id="bar"></span></div>
+    <div class="pct" id="pct">%0</div>
+  </div>
+</header>
+
+<main>
+  <section class="stage" id="stage">
+    <div class="stage-top">
+      <span class="file" id="file">—</span>
+      <span class="meta" id="meta"></span>
+    </div>
+    <div class="viewport" id="viewport"></div>
+    <div class="stage-bottom" id="hints"></div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h3>Sınıflar</h3>
+      <div class="classes" id="classes"></div>
+      <div class="actions">
+        <button class="btn" id="skipBtn"><kbd id="skipKey">S</kbd> Atla</button>
+        <button class="btn" id="undoBtn"><kbd>Z</kbd> Geri al</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Oturum</h3>
+      <div class="stats">
+        <div>Ayrılan <b id="sDone">0</b></div>
+        <div>Kalan <b id="sLeft">0</b></div>
+        <div>Atlanan <b id="sSkip">0</b></div>
+        <div>Mod <b id="sMode">—</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Son kararlar</h3>
+      <div class="recent" id="recent"></div>
+    </div>
+  </aside>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n.toLocaleString("tr-TR");
+let state = null, busy = false, colors = {};
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" },
+                                         body: JSON.stringify(body) } : {});
+  return res.json();
+}
+
+function toast(text, color) {
+  const t = $("toast");
+  t.innerHTML = `<i style="--c:${color || "#fff"}"></i>${text}`;
+  t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1300);
+}
+
+function flash(color) {
+  const s = $("stage");
+  s.style.outlineColor = color;
+  setTimeout(() => (s.style.outlineColor = "transparent"), 260);
+}
+
+function render(s) {
+  state = s;
+  colors = Object.fromEntries(s.classes.map((c) => [c.name, c.color]));
+  colors.Skipped = "#8a93a3";
+  document.title = `${s.title} · datasort`;
+  $("title").textContent = s.title;
+  $("path").textContent = `${s.source}  →  ${s.output}`;
+  $("mode").textContent = s.mode === "copy" ? "Kopyala · kaynak korunur" : "Taşı";
+  $("done").textContent = fmt(s.done);
+  $("total").textContent = fmt(s.total);
+  const pct = s.total ? Math.round((s.done / s.total) * 100) : 0;
+  $("bar").style.width = pct + "%";
+  $("pct").textContent = "%" + pct;
+  $("sDone").textContent = fmt(s.done);
+  $("sLeft").textContent = fmt(Math.max(0, s.total - s.done));
+  $("sSkip").textContent = fmt(s.skipped);
+  $("sMode").textContent = s.mode === "copy" ? "Kopyala" : "Taşı";
+  $("skipKey").textContent = s.skipKey.toUpperCase();
+
+  // sınıf kartları
+  const sorted = s.done || 1;
+  $("classes").innerHTML = s.classes.map((c) => `
+    <button class="cls" data-key="${c.key}" style="--c:${c.color}">
+      <kbd>${c.key.toUpperCase()}</kbd>
+      <div><div class="name">${c.name}</div><div class="desc">${c.description || ""}</div></div>
+      <div class="count"><b>${fmt(c.count)}</b><span>%${Math.round((c.count / sorted) * 100)}</span></div>
+    </button>`).join("");
+  document.querySelectorAll(".cls").forEach((b) => (b.onclick = () => decide(b.dataset.key)));
+
+  // görsel
+  const vp = $("viewport");
+  if (s.finished) {
+    vp.innerHTML = `<div class="done"><h2>Hepsi ayrıldı</h2><p>${fmt(s.done)} görsel · kararlar sort_log.csv dosyasında</p></div>`;
+    $("file").textContent = "Tamamlandı";
+    $("meta").textContent = "";
+  } else {
+    const c = s.current;
+    vp.innerHTML = `<img src="/api/image/current?t=${Date.now()}" alt="${c.name}">`;
+    $("file").textContent = (c.folder ? c.folder + " / " : "") + c.name;
+    const kb = Math.round(c.bytes / 1024);
+    $("meta").textContent = (c.size ? `${c.size[0]} × ${c.size[1]} px · ` : "") + `${fmt(kb)} KB · #${fmt(s.done + 1)}`;
+    new Image().src = `/api/image/next?t=${Date.now()}`; // sıradakini önceden yükle
+  }
+
+  $("hints").innerHTML = s.classes.map((c) => `<span><kbd>${c.key.toUpperCase()}</kbd> ${c.name}</span>`).join("")
+    + `<span><kbd>${s.skipKey.toUpperCase()}</kbd> Atla</span><span><kbd>Z</kbd> Geri al</span>`;
+
+  // son kararlar
+  $("recent").innerHTML = s.recent.length
+    ? s.recent.map((r, i) => `<div class="thumb" title="${r.name}"><img src="/api/image/recent/${i}?t=${Date.now()}" alt="">
+        <span style="--c:${colors[r.label] || "#8a93a3"}">${r.label === "Skipped" ? "Atla" : r.label}</span></div>`).join("")
+    : `<div class="empty">Henüz karar yok.</div>`;
+}
+
+async function decide(key) {
+  if (busy || !state || state.finished) return;
+  busy = true;
+  const card = document.querySelector(`.cls[data-key="${key}"]`);
+  if (card) { card.classList.add("hit"); setTimeout(() => card.classList.remove("hit"), 150); }
+  const r = await api("/api/decide", { key });
+  busy = false;
+  if (!r.ok) return toast(`“${key.toUpperCase()}” tuşu tanımlı değil`);
+  const color = colors[r.label] || "#8a93a3";
+  flash(color);
+  toast(`${r.state.recent[0].name} → ${r.label === "Skipped" ? "Atla" : r.label}`, color);
+  render(r.state);
+}
+
+async function undo() {
+  if (busy) return;
+  busy = true;
+  const r = await api("/api/undo", {});
+  busy = false;
+  toast(r.ok ? `Geri alındı: ${r.name}` : "Geri alınacak karar yok");
+  render(r.state);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === "z" || k === "backspace" || k === "arrowleft") { e.preventDefault(); return undo(); }
+  if (state && (k === state.skipKey || state.classes.some((c) => c.key === k))) { e.preventDefault(); decide(k); }
+});
+$("skipBtn").onclick = () => state && decide(state.skipKey);
+$("undoBtn").onclick = undo;
+
+api("/api/state").then(render);
+</script>
+</body>
+</html>
