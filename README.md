@@ -11,8 +11,6 @@
 
 A binary image classifier that decides whether a face photo carries **heavy makeup** before the photo reaches a skin-analysis model. Foundation, concealer and contour hide lesions, so an acne model fed a heavily made-up photo gives wrong results. This model is an **input gate**: heavy makeup → the photo is rejected and the user is asked for a new one.
 
-Built during my AI internship at **Bluesense / Inventra Yapay Zekâ A.Ş.** (İTÜ ARI Teknokent, July 2026), Acne team.
-
 | | |
 |---|---|
 | Task | **Makeup** (heavy makeup) vs **NoMakeup** — binary classification |
@@ -173,8 +171,6 @@ The highest test accuracy of all runs is Stage A ResNet18 (84.96 %); the small g
 ## Türkçe
 
 Bir yüz fotoğrafında **ağır makyaj** olup olmadığına, fotoğraf cilt analizi modeline gitmeden önce karar veren ikili görüntü sınıflandırıcısı. Fondöten, kapatıcı ve kontür lezyonları örttüğü için ağır makyajlı fotoğrafı analiz eden akne modeli yanlış sonuç verir. Bu model bir **girdi kapısıdır**: ağır makyaj → fotoğraf reddedilir, kullanıcıdan yeni fotoğraf istenir.
-
-**Bluesense / Inventra Yapay Zekâ A.Ş.** (İTÜ ARI Teknokent, Temmuz 2026) Acne ekibindeki yapay zekâ stajımda geliştirildi.
 
 | | |
 |---|---|
